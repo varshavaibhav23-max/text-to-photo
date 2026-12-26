@@ -302,14 +302,14 @@
       position: relative;
       text-align: center;
     }
-    .preview-stage img, .preview-stage video {
+    .preview-stage img {
       max-width: 100%;
       max-height: 460px;
       border-radius: 12px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.5);
     }
     .empty-state h2 { font-size: 20px; margin-bottom: 8px; }
-    .empty-state p { color: var(--text-muted); font-size: 14px; max-width: 400px; line-height: 1.5; }
+    .empty-state p { color: var(--text-muted); font-size: 14px; max-width: 420px; line-height: 1.5; }
     .stage-actions {
       margin-top: 16px;
       display: flex;
@@ -386,11 +386,11 @@
   </div>
 
   <div class="header-tabs">
-    <button class="top-tab active" onclick="switchMedia('video', this)">🎬 AI Video</button>
-    <button class="top-tab" onclick="switchMedia('image', this)">🖼️ AI Image</button>
+    <button class="top-tab active" onclick="switchMedia('image', this)">🖼️ AI Image</button>
+    <button class="top-tab" onclick="switchMedia('video', this)">🎬 AI Video</button>
   </div>
 
-  <div class="credits-pill">⚡ Cloudflare AI</div>
+  <div class="credits-pill">⚡ Free GitHub Mode</div>
 </header>
 
 <div class="workspace">
@@ -398,7 +398,7 @@
   <aside class="sidebar">
     <div class="sidebar-scroll">
 
-      <div class="segmented" id="videoSubMode">
+      <div class="segmented" id="videoSubMode" style="display:none;">
         <button class="seg-btn active" onclick="switchInputMode('text', this)">Text to Video</button>
         <button class="seg-btn" onclick="switchInputMode('img2vid', this)">Image to Video</button>
       </div>
@@ -413,7 +413,7 @@
         <span style="color:#67677a; font-weight:400;" id="charCount">0/500</span>
       </div>
       <div class="prompt-wrap">
-        <textarea id="prompt" maxlength="500" placeholder="Describe the scene, camera movement, lighting and mood..." oninput="document.getElementById('charCount').innerText = this.value.length + '/500'"></textarea>
+        <textarea id="prompt" maxlength="500" placeholder="Describe the scene, lighting and mood..." oninput="document.getElementById('charCount').innerText = this.value.length + '/500'"></textarea>
         <div class="prompt-footer">
           <button class="chip-btn" onclick="randomPrompt()">✨ Inspire Me</button>
           <button class="chip-btn" onclick="document.getElementById('prompt').value=''; document.getElementById('charCount').innerText='0/500'">Clear</button>
@@ -422,12 +422,12 @@
 
       <div class="section-label">Aspect Ratio</div>
       <div class="pill-grid">
-        <button class="pill-option active" onclick="selectPill(this, 'ratio', '16:9')">▭ 16:9</button>
+        <button class="pill-option active" onclick="selectPill(this, 'ratio', '1:1')">□ 1:1</button>
+        <button class="pill-option" onclick="selectPill(this, 'ratio', '16:9')">▭ 16:9</button>
         <button class="pill-option" onclick="selectPill(this, 'ratio', '9:16')">▯ 9:16</button>
-        <button class="pill-option" onclick="selectPill(this, 'ratio', '1:1')">□ 1:1</button>
       </div>
 
-      <div id="durationSection">
+      <div id="durationSection" style="display:none;">
         <div class="section-label">Video Duration</div>
         <div class="pill-grid" style="grid-template-columns: repeat(2, 1fr);">
           <button class="pill-option active" onclick="selectPill(this, 'duration', '5s')">⏱ 5 Seconds</button>
@@ -437,8 +437,8 @@
 
       <div class="section-label">Visual Style</div>
       <div class="style-grid">
-        <div class="style-card active" onclick="selectStyle(this, 'Cinematic')">🎥 Cinematic</div>
-        <div class="style-card" onclick="selectStyle(this, 'Realistic')">📸 Realistic</div>
+        <div class="style-card active" onclick="selectStyle(this, 'Realistic')">📸 Realistic</div>
+        <div class="style-card" onclick="selectStyle(this, 'Cinematic')">🎥 Cinematic</div>
         <div class="style-card" onclick="selectStyle(this, '3D Render')">🧊 3D Render</div>
         <div class="style-card" onclick="selectStyle(this, 'Anime')">🎨 Anime</div>
       </div>
@@ -446,7 +446,7 @@
     </div>
 
     <div class="sidebar-footer">
-      <button id="genBtn" class="gen-btn" onclick="generate()">✨ Generate Video</button>
+      <button id="genBtn" class="gen-btn" onclick="generate()">✨ Generate Image</button>
     </div>
   </aside>
 
@@ -454,7 +454,7 @@
   <main class="canvas-area">
     <div class="preview-stage" id="previewStage">
       <div class="empty-state">
-        <h2>Apna Idea Video ya Photo me Badlein</h2>
+        <h2>Apna Idea Photo me Badlein</h2>
         <p>Left side me apna prompt likhein, style aur ratio chunein, aur Generate button dabayein.</p>
       </div>
     </div>
@@ -462,11 +462,11 @@
     <div class="gallery-section">
       <h3>Try Sample Prompts</h3>
       <div class="gallery-grid">
-        <div class="sample-card" onclick="useSample('A cinematic drone shot over neon-lit Indian city streets at night, rain reflections, 4k')">
-          <span class="sample-tag">Cinematic</span>
-          <p>Neon-lit Indian city streets drone shot at night with rain...</p>
+        <div class="sample-card" onclick="useSample('A futuristic electric scooter parked inside a modern neon-lit showroom at night, wet glossy floor reflections, ultra realistic, 8k')">
+          <span class="sample-tag">Realistic</span>
+          <p>Futuristic electric scooter in a neon-lit showroom...</p>
         </div>
-        <div class="sample-card" onclick="useSample('Modern luxury perfume bottle on wet black stone, golden sunlight rays, commercial product video')">
+        <div class="sample-card" onclick="useSample('Modern luxury perfume bottle on wet black stone, golden sunlight rays, commercial product photo')">
           <span class="sample-tag">Product Ad</span>
           <p>Luxury perfume bottle on wet stone, golden sunlight rays...</p>
         </div>
@@ -480,11 +480,11 @@
 </div>
 
 <script>
-  let mediaType = 'video';
+  let mediaType = 'image';
   let inputMode = 'text';
-  let selectedRatio = '16:9';
+  let selectedRatio = '1:1';
   let selectedDuration = '5s';
-  let selectedStyle = 'Cinematic';
+  let selectedStyle = 'Realistic';
 
   function switchMedia(type, btn) {
     mediaType = type;
@@ -531,9 +531,9 @@
 
   function randomPrompt() {
     const samples = [
-      "Ultra realistic close-up of a futuristic electric vehicle showroom, sleek lighting, smooth camera pan",
+      "Ultra realistic close-up of a futuristic electric vehicle showroom, sleek lighting, 8k",
       "A steaming cup of masala chai beside a window during monsoon rain, cozy cinematic depth of field",
-      "Aerial view of misty Himalayan mountains at sunrise, golden clouds moving fast, 8k video"
+      "Aerial view of misty Himalayan mountains at sunrise, golden clouds, 8k photography"
     ];
     useSample(samples[Math.floor(Math.random() * samples.length)]);
   }
@@ -549,49 +549,47 @@
     }
 
     btn.disabled = true;
-    stage.innerHTML = `<div class="loader"></div><h3>Generating your ${mediaType}...</h3><p style="color:#9898a8;font-size:13px;margin-top:6px;">Style: ${selectedStyle} • Ratio: ${selectedRatio}</p>`;
 
-    try {
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt,
-          mediaType,
-          ratio: selectedRatio,
-          style: selectedStyle,
-          duration: selectedDuration
-        })
-      });
+    if (mediaType === 'image') {
+      stage.innerHTML = `<div class="loader"></div><h3>Generating your image...</h3><p style="color:#9898a8;font-size:13px;margin-top:6px;">Style: ${selectedStyle} • Ratio: ${selectedRatio}</p>`;
 
-      const result = await res.json();
+      let w = 768, h = 768;
+      if (selectedRatio === '16:9') { w = 1024; h = 576; }
+      if (selectedRatio === '9:16') { w = 576; h = 1024; }
 
-      if (result.type === 'image' && result.image) {
+      const seed = Math.floor(Math.random() * 999999);
+      const fullPrompt = `${prompt}, ${selectedStyle} style, high quality`;
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true`;
+
+      const img = new Image();
+      img.onload = () => {
         stage.innerHTML = `
-          <img src="${result.image}" alt="Generated AI Image" />
+          <img src="${url}" alt="Generated AI Image" />
           <div class="stage-actions">
-            <a class="dl-btn" href="${result.image}" download="ai-image.jpg">⬇️ Download Image</a>
+            <a class="dl-btn" href="${url}" target="_blank" download="ai-image.png">⬇️ Download Image</a>
           </div>
         `;
-      } else if (result.type === 'video' && result.data) {
+        btn.disabled = false;
+      };
+      img.onerror = () => {
         stage.innerHTML = `
           <div class="empty-state">
-            <h2 style="color:#f3a6ff;">Video Request Bhej Di Gayi Hai!</h2>
-            <p style="margin-top:8px;">Request ID: <code>${result.data.request_id || 'Processing'}</code></p>
-            <p style="margin-top:6px; font-size:12px;">Video banne me 30–60 second lagte hain.</p>
+            <h2 style="color:#f87171;">Image load nahi hui</h2>
+            <p style="margin-top:8px;">Thodi der baad dobara try karein ya prompt badal kar dekhein.</p>
           </div>
         `;
-      } else {
-        throw new Error(result.error || 'Generation failed');
-      }
-    } catch (err) {
+        btn.disabled = false;
+      };
+      img.src = url;
+    } else {
       stage.innerHTML = `
         <div class="empty-state">
-          <h2 style="color:#f87171;">Error aa gaya</h2>
-          <p style="margin-top:8px;">${err.message}</p>
+          <h2 style="color:#f3a6ff;">Video ke liye Cloudflare Backend Zaroori Hai</h2>
+          <p style="margin-top:8px;">
+            GitHub Pages par sirf frontend (HTML/JS) chalta hai, isliye <strong>AI Image</strong> yahan turant kaam karega. Video generation ke liye is repo ko Cloudflare Pages se connect karein.
+          </p>
         </div>
       `;
-    } finally {
       btn.disabled = false;
     }
   }
