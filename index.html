@@ -369,11 +369,112 @@
       font-weight: 600;
     }
 
+    /* Footer Links */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 8px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .footer-links button:hover {
+      color: #f3a6ff;
+    }
+
+    /* Policy Pages Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 82vh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 {
+      font-size: 18px;
+      color: #fff;
+    }
+    .close-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .close-btn:hover { background: #2d2d3d; }
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #d4d4e2;
+    }
+    .modal-body h3 {
+      color: #f3a6ff;
+      font-size: 15px;
+      margin: 16px 0 6px;
+    }
+    .modal-body p, .modal-body ul {
+      margin-bottom: 12px;
+    }
+    .modal-body ul {
+      padding-left: 20px;
+    }
+    .modal-body a {
+      color: #f3a6ff;
+    }
+
     /* Mobile Responsive */
     @media (max-width: 850px) {
       body { height: auto; overflow: auto; }
       .workspace { flex-direction: column; }
       .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .site-footer { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -476,7 +577,30 @@
         </div>
       </div>
     </div>
+
+    <!-- FOOTER WITH 5 ESSENTIAL PAGES -->
+    <footer class="site-footer">
+      <div>© 2026 AI Media Studio. All rights reserved.</div>
+      <div class="footer-links">
+        <button onclick="openPage('privacy')">Privacy Policy</button>
+        <button onclick="openPage('terms')">Terms & Conditions</button>
+        <button onclick="openPage('disclaimer')">Disclaimer</button>
+        <button onclick="openPage('about')">About Us</button>
+        <button onclick="openPage('contact')">Contact Us</button>
+      </div>
+    </footer>
   </main>
+</div>
+
+<!-- MODAL FOR 5 LEGAL/INFO PAGES -->
+<div class="modal-overlay" id="pageModal" onclick="if(event.target === this) closePage()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modalTitle">Page Title</h2>
+      <button class="close-btn" onclick="closePage()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+  </div>
 </div>
 
 <script>
@@ -485,6 +609,88 @@
   let selectedRatio = '1:1';
   let selectedDuration = '5s';
   let selectedStyle = 'Realistic';
+
+  const legalPages = {
+    privacy: {
+      title: "Privacy Policy",
+      content: `
+        <p><strong>Last Updated:</strong> December 2026</p>
+        <p>Welcome to <strong>AI Media Studio</strong>. Your privacy is important to us. This Privacy Policy explains how we handle your information when you use our AI Photo & Video Generator tool.</p>
+        <h3>1. Information We Collect</h3>
+        <p>We do not require account registration or store personal details on our servers. Any text prompt you enter is used solely to generate the requested image via third-party AI APIs (such as Pollinations.ai).</p>
+        <h3>2. Cookies & Third-Party Services</h3>
+        <p>We may use standard cookies or third-party advertising services (such as Google AdSense) to improve user experience and support the free service. Third-party vendors may use cookies to serve ads based on your prior visits.</p>
+        <h3>3. Data Security</h3>
+        <p>All prompts and generated outputs are processed directly in your browser or through secure HTTPS API requests. We do not permanently store your generated images.</p>
+        <h3>4. Consent</h3>
+        <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
+      `
+    },
+    terms: {
+      title: "Terms & Conditions",
+      content: `
+        <p>By accessing and using <strong>AI Media Studio</strong>, you agree to comply with the following terms and conditions:</p>
+        <h3>1. Acceptable Use</h3>
+        <ul>
+          <li>You must not use this tool to generate illegal, hateful, abusive, violent, or explicit (NSFW) content.</li>
+          <li>You are solely responsible for the prompts you enter and the images you generate or download.</li>
+        </ul>
+        <h3>2. Ownership & Usage</h3>
+        <p>Generated images are provided for creative, personal, and promotional use, subject to the policies of the underlying AI generation service.</p>
+        <h3>3. Service Availability</h3>
+        <p>We provide this tool on an "as-is" basis and may update, modify, or discontinue any feature without prior notice.</p>
+      `
+    },
+    disclaimer: {
+      title: "Disclaimer",
+      content: `
+        <p>All images and content generated through <strong>AI Media Studio</strong> are created automatically by artificial intelligence models based on user prompts.</p>
+        <h3>AI-Generated Content Notice</h3>
+        <ul>
+          <li>Results may occasionally be inaccurate, unexpected, or resemble existing styles purely by coincidence.</li>
+          <li>We do not guarantee the accuracy, completeness, or suitability of any generated media for legal, commercial, or sensitive purposes.</li>
+          <li>External links and third-party APIs operate under their own terms and privacy policies.</li>
+        </ul>
+      `
+    },
+    about: {
+      title: "About Us",
+      content: `
+        <p><strong>AI Media Studio</strong> is a fast, modern, and easy-to-use browser-based AI creation tool designed to turn your ideas into visuals in seconds.</p>
+        <h3>What We Offer</h3>
+        <ul>
+          <li>Instant Text-to-Image generation in multiple aspect ratios (1:1, 16:9, 9:16).</li>
+          <li>Creative visual styles including Realistic, Cinematic, 3D Render, and Anime.</li>
+          <li>Simple one-click download with no complicated setup.</li>
+        </ul>
+        <p>Our goal is to make AI creativity accessible to creators, students, small business owners, and designers everywhere.</p>
+      `
+    },
+    contact: {
+      title: "Contact Us",
+      content: `
+        <p>Have questions, feedback, suggestions, or business inquiries? We would love to hear from you!</p>
+        <h3>How to Reach Us</h3>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:support@yourdomain.com">support@yourdomain.com</a> <em>(इसे अपने असली ईमेल से बदल लें)</em></li>
+          <li><strong>Response Time:</strong> Usually within 24–48 hours.</li>
+        </ul>
+        <p>Please include a clear description if you are reporting a bug or requesting a new feature.</p>
+      `
+    }
+  };
+
+  function openPage(key) {
+    const page = legalPages[key];
+    if (!page) return;
+    document.getElementById('modalTitle').innerText = page.title;
+    document.getElementById('modalContent').innerHTML = page.content;
+    document.getElementById('pageModal').classList.add('open');
+  }
+
+  function closePage() {
+    document.getElementById('pageModal').classList.remove('open');
+  }
 
   function switchMedia(type, btn) {
     mediaType = type;
