@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Studio — Photo & Video Generator</title>
+  <title>AI Media Studio — Photo & Video Generator</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     
@@ -14,7 +14,6 @@
       --border: #2a2a36;
       --text-main: #ffffff;
       --text-muted: #9898a8;
-      --accent: #c800e6;
       --accent-grad: linear-gradient(90deg, #9d00ff, #ff00a8);
       --accent-hover: linear-gradient(90deg, #b026ff, #ff26b8);
     }
@@ -122,7 +121,7 @@
       align-items: center;
     }
 
-    /* Sub-mode toggle (Text to Video / Image to Video) */
+    /* Sub-mode toggle */
     .segmented {
       display: flex;
       background: var(--bg-card);
@@ -191,5 +190,412 @@
     }
     .chip-btn:hover { background: #343447; }
 
-    /* Upload Dropzone (for Image-to-Video) */
-    .
+    /* Upload Dropzone */
+    .upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      background: var(--bg-card);
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: none;
+    }
+    .upload-box:hover { border-color: #b026ff; background: #22222e; }
+    .upload-box p { font-size: 13px; color: var(--text-muted); }
+    .upload-box span { color: #f3a6ff; font-weight: 600; }
+
+    /* Ratio & Duration Pills */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill-option {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .pill-option.active {
+      border-color: #d946ef;
+      background: rgba(217, 70, 239, 0.12);
+      color: #fff;
+    }
+
+    /* Style Cards */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .style-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #d4d4e2;
+    }
+    .style-card.active {
+      border-color: #d946ef;
+      background: rgba(217, 70, 239, 0.12);
+      color: #fff;
+    }
+
+    /* Bottom Generate Button */
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .gen-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 99px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(190, 0, 255, 0.3);
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .gen-btn:hover { background: var(--accent-hover); }
+    .gen-btn:active { transform: scale(0.98); }
+    .gen-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Right Canvas Preview */
+    .canvas-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      overflow-y: auto;
+      gap: 24px;
+    }
+    .preview-stage {
+      flex: 1;
+      min-height: 360px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      text-align: center;
+    }
+    .preview-stage img, .preview-stage video {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+    .empty-state h2 { font-size: 20px; margin-bottom: 8px; }
+    .empty-state p { color: var(--text-muted); font-size: 14px; max-width: 400px; line-height: 1.5; }
+    .stage-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+    .dl-btn {
+      background: #fff;
+      color: #0b0b0f;
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Loader */
+    .loader {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #2a2a36;
+      border-top-color: #d946ef;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Sample Prompts */
+    .gallery-section h3 {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .sample-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .sample-card:hover { border-color: #b026ff; }
+    .sample-card p { font-size: 12px; color: #d4d4e2; line-height: 1.4; }
+    .sample-tag {
+      display: inline-block;
+      font-size: 10px;
+      color: #f3a6ff;
+      background: rgba(200,0,230,0.15);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 850px) {
+      body { height: auto; overflow: auto; }
+      .workspace { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-badge">✨</div>
+    <span>AI Media Studio</span>
+  </div>
+
+  <div class="header-tabs">
+    <button class="top-tab active" onclick="switchMedia('video', this)">🎬 AI Video</button>
+    <button class="top-tab" onclick="switchMedia('image', this)">🖼️ AI Image</button>
+  </div>
+
+  <div class="credits-pill">⚡ Cloudflare AI</div>
+</header>
+
+<div class="workspace">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-scroll">
+
+      <div class="segmented" id="videoSubMode">
+        <button class="seg-btn active" onclick="switchInputMode('text', this)">Text to Video</button>
+        <button class="seg-btn" onclick="switchInputMode('img2vid', this)">Image to Video</button>
+      </div>
+
+      <div class="upload-box" id="uploadBox" onclick="document.getElementById('fileInput').click()">
+        <p id="uploadText">📁 <span>Click to upload</span> start image<br/>(JPG, PNG up to 10MB)</p>
+        <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(this)" />
+      </div>
+
+      <div class="section-label">
+        <span>Prompt</span>
+        <span style="color:#67677a; font-weight:400;" id="charCount">0/500</span>
+      </div>
+      <div class="prompt-wrap">
+        <textarea id="prompt" maxlength="500" placeholder="Describe the scene, camera movement, lighting and mood..." oninput="document.getElementById('charCount').innerText = this.value.length + '/500'"></textarea>
+        <div class="prompt-footer">
+          <button class="chip-btn" onclick="randomPrompt()">✨ Inspire Me</button>
+          <button class="chip-btn" onclick="document.getElementById('prompt').value=''; document.getElementById('charCount').innerText='0/500'">Clear</button>
+        </div>
+      </div>
+
+      <div class="section-label">Aspect Ratio</div>
+      <div class="pill-grid">
+        <button class="pill-option active" onclick="selectPill(this, 'ratio', '16:9')">▭ 16:9</button>
+        <button class="pill-option" onclick="selectPill(this, 'ratio', '9:16')">▯ 9:16</button>
+        <button class="pill-option" onclick="selectPill(this, 'ratio', '1:1')">□ 1:1</button>
+      </div>
+
+      <div id="durationSection">
+        <div class="section-label">Video Duration</div>
+        <div class="pill-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <button class="pill-option active" onclick="selectPill(this, 'duration', '5s')">⏱ 5 Seconds</button>
+          <button class="pill-option" onclick="selectPill(this, 'duration', '10s')">⏱ 10 Seconds</button>
+        </div>
+      </div>
+
+      <div class="section-label">Visual Style</div>
+      <div class="style-grid">
+        <div class="style-card active" onclick="selectStyle(this, 'Cinematic')">🎥 Cinematic</div>
+        <div class="style-card" onclick="selectStyle(this, 'Realistic')">📸 Realistic</div>
+        <div class="style-card" onclick="selectStyle(this, '3D Render')">🧊 3D Render</div>
+        <div class="style-card" onclick="selectStyle(this, 'Anime')">🎨 Anime</div>
+      </div>
+
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="genBtn" class="gen-btn" onclick="generate()">✨ Generate Video</button>
+    </div>
+  </aside>
+
+  <!-- RIGHT PREVIEW CANVAS -->
+  <main class="canvas-area">
+    <div class="preview-stage" id="previewStage">
+      <div class="empty-state">
+        <h2>Apna Idea Video ya Photo me Badlein</h2>
+        <p>Left side me apna prompt likhein, style aur ratio chunein, aur Generate button dabayein.</p>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3>Try Sample Prompts</h3>
+      <div class="gallery-grid">
+        <div class="sample-card" onclick="useSample('A cinematic drone shot over neon-lit Indian city streets at night, rain reflections, 4k')">
+          <span class="sample-tag">Cinematic</span>
+          <p>Neon-lit Indian city streets drone shot at night with rain...</p>
+        </div>
+        <div class="sample-card" onclick="useSample('Modern luxury perfume bottle on wet black stone, golden sunlight rays, commercial product video')">
+          <span class="sample-tag">Product Ad</span>
+          <p>Luxury perfume bottle on wet stone, golden sunlight rays...</p>
+        </div>
+        <div class="sample-card" onclick="useSample('Cute 3D robot riding a futuristic electric scooter through a colorful market, Pixar style')">
+          <span class="sample-tag">3D Render</span>
+          <p>Cute 3D robot riding a futuristic electric scooter...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  let mediaType = 'video';
+  let inputMode = 'text';
+  let selectedRatio = '16:9';
+  let selectedDuration = '5s';
+  let selectedStyle = 'Cinematic';
+
+  function switchMedia(type, btn) {
+    mediaType = type;
+    document.querySelectorAll('.top-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('videoSubMode').style.display = type === 'video' ? 'flex' : 'none';
+    document.getElementById('durationSection').style.display = type === 'video' ? 'block' : 'none';
+    document.getElementById('genBtn').innerText = type === 'video' ? '✨ Generate Video' : '✨ Generate Image';
+    if (type === 'image') document.getElementById('uploadBox').style.display = 'none';
+    else if (inputMode === 'img2vid') document.getElementById('uploadBox').style.display = 'block';
+  }
+
+  function switchInputMode(mode, btn) {
+    inputMode = mode;
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('uploadBox').style.display = mode === 'img2vid' ? 'block' : 'none';
+  }
+
+  function selectPill(btn, type, value) {
+    btn.parentElement.querySelectorAll('.pill-option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (type === 'ratio') selectedRatio = value;
+    if (type === 'duration') selectedDuration = value;
+  }
+
+  function selectStyle(card, style) {
+    document.querySelectorAll('.style-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    selectedStyle = style;
+  }
+
+  function handleFile(input) {
+    if (input.files && input.files[0]) {
+      document.getElementById('uploadText').innerHTML = `✅ Selected: <span>${input.files[0].name}</span>`;
+    }
+  }
+
+  function useSample(text) {
+    const box = document.getElementById('prompt');
+    box.value = text;
+    document.getElementById('charCount').innerText = text.length + '/500';
+  }
+
+  function randomPrompt() {
+    const samples = [
+      "Ultra realistic close-up of a futuristic electric vehicle showroom, sleek lighting, smooth camera pan",
+      "A steaming cup of masala chai beside a window during monsoon rain, cozy cinematic depth of field",
+      "Aerial view of misty Himalayan mountains at sunrise, golden clouds moving fast, 8k video"
+    ];
+    useSample(samples[Math.floor(Math.random() * samples.length)]);
+  }
+
+  async function generate() {
+    const prompt = document.getElementById('prompt').value.trim();
+    const stage = document.getElementById('previewStage');
+    const btn = document.getElementById('genBtn');
+
+    if (!prompt) {
+      alert('Kripya pehle ek prompt likhein!');
+      return;
+    }
+
+    btn.disabled = true;
+    stage.innerHTML = `<div class="loader"></div><h3>Generating your ${mediaType}...</h3><p style="color:#9898a8;font-size:13px;margin-top:6px;">Style: ${selectedStyle} • Ratio: ${selectedRatio}</p>`;
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt,
+          mediaType,
+          ratio: selectedRatio,
+          style: selectedStyle,
+          duration: selectedDuration
+        })
+      });
+
+      const result = await res.json();
+
+      if (result.type === 'image' && result.image) {
+        stage.innerHTML = `
+          <img src="${result.image}" alt="Generated AI Image" />
+          <div class="stage-actions">
+            <a class="dl-btn" href="${result.image}" download="ai-image.jpg">⬇️ Download Image</a>
+          </div>
+        `;
+      } else if (result.type === 'video' && result.data) {
+        stage.innerHTML = `
+          <div class="empty-state">
+            <h2 style="color:#f3a6ff;">Video Request Bhej Di Gayi Hai!</h2>
+            <p style="margin-top:8px;">Request ID: <code>${result.data.request_id || 'Processing'}</code></p>
+            <p style="margin-top:6px; font-size:12px;">Video banne me 30–60 second lagte hain.</p>
+          </div>
+        `;
+      } else {
+        throw new Error(result.error || 'Generation failed');
+      }
+    } catch (err) {
+      stage.innerHTML = `
+        <div class="empty-state">
+          <h2 style="color:#f87171;">Error aa gaya</h2>
+          <p style="margin-top:8px;">${err.message}</p>
+        </div>
+      `;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
