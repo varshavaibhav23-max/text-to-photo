@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio — Photo & Video Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    
+    :root {
+      --bg-main: #0b0b0f;
+      --bg-panel: #14141b;
+      --bg-card: #1d1d26;
+      --border: #2a2a36;
+      --text-main: #ffffff;
+      --text-muted: #9898a8;
+      --accent: #c800e6;
+      --accent-grad: linear-gradient(90deg, #9d00ff, #ff00a8);
+      --accent-hover: linear-gradient(90deg, #b026ff, #ff26b8);
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      height: 60px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+    .logo {
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.3px;
+    }
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .header-tabs {
+      display: flex;
+      background: var(--bg-main);
+      padding: 4px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .top-tab {
+      padding: 7px 18px;
+      border-radius: 99px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .top-tab.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    .credits-pill {
+      background: rgba(200, 0, 230, 0.14);
+      border: 1px solid rgba(200, 0, 230, 0.4);
+      color: #f3a6ff;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar Controls */
+    .sidebar {
+      width: 370px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-scroll {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Sub-mode toggle (Text to Video / Image to Video) */
+    .segmented {
+      display: flex;
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #2f2f3f;
+      color: #fff;
+    }
+
+    /* Prompt Box */
+    .prompt-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+    .prompt-wrap:focus-within {
+      border-color: #b026ff;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+    }
+    textarea::placeholder { color: #67677a; }
+    .prompt-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .chip-btn {
+      background: #272735;
+      color: #d6b4fc;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: #343447; }
+
+    /* Upload Dropzone (for Image-to-Video) */
+    .
