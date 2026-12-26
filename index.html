@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Media Studio — Photo & Video Generator</title>
+  <title>AI मीडिया स्टूडियो — फोटो और वीडियो जनरेटर</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     
@@ -112,8 +112,6 @@
     .section-label {
       font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
       color: var(--text-muted);
       margin-bottom: 10px;
       display: flex;
@@ -308,8 +306,8 @@
       border-radius: 12px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.5);
     }
-    .empty-state h2 { font-size: 20px; margin-bottom: 8px; }
-    .empty-state p { color: var(--text-muted); font-size: 14px; max-width: 420px; line-height: 1.5; }
+    .empty-state h2 { font-size: 22px; margin-bottom: 10px; }
+    .empty-state p { color: var(--text-muted); font-size: 14.5px; max-width: 440px; line-height: 1.6; }
     .stage-actions {
       margin-top: 16px;
       display: flex;
@@ -382,15 +380,15 @@
 <header>
   <div class="logo">
     <div class="logo-badge">✨</div>
-    <span>AI Media Studio</span>
+    <span>AI मीडिया स्टूडियो</span>
   </div>
 
   <div class="header-tabs">
-    <button class="top-tab active" onclick="switchMedia('image', this)">🖼️ AI Image</button>
-    <button class="top-tab" onclick="switchMedia('video', this)">🎬 AI Video</button>
+    <button class="top-tab active" onclick="switchMedia('image', this)">🖼️ AI फोटो</button>
+    <button class="top-tab" onclick="switchMedia('video', this)">🎬 AI वीडियो</button>
   </div>
 
-  <div class="credits-pill">⚡ Free GitHub Mode</div>
+  <div class="credits-pill">⚡ फ्री मोड</div>
 </header>
 
 <div class="workspace">
@@ -399,28 +397,28 @@
     <div class="sidebar-scroll">
 
       <div class="segmented" id="videoSubMode" style="display:none;">
-        <button class="seg-btn active" onclick="switchInputMode('text', this)">Text to Video</button>
-        <button class="seg-btn" onclick="switchInputMode('img2vid', this)">Image to Video</button>
+        <button class="seg-btn active" onclick="switchInputMode('text', this)">टेक्स्ट से वीडियो</button>
+        <button class="seg-btn" onclick="switchInputMode('img2vid', this)">फोटो से वीडियो</button>
       </div>
 
       <div class="upload-box" id="uploadBox" onclick="document.getElementById('fileInput').click()">
-        <p id="uploadText">📁 <span>Click to upload</span> start image<br/>(JPG, PNG up to 10MB)</p>
+        <p id="uploadText">📁 <span>फोटो अपलोड करने के लिए क्लिक करें</span><br/>(JPG, PNG अधिकतम 10MB)</p>
         <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(this)" />
       </div>
 
       <div class="section-label">
-        <span>Prompt</span>
+        <span>प्रॉम्प्ट (क्या बनाना चाहते हैं?)</span>
         <span style="color:#67677a; font-weight:400;" id="charCount">0/500</span>
       </div>
       <div class="prompt-wrap">
-        <textarea id="prompt" maxlength="500" placeholder="Describe the scene, lighting and mood..." oninput="document.getElementById('charCount').innerText = this.value.length + '/500'"></textarea>
+        <textarea id="prompt" maxlength="500" placeholder="दृश्य, लाइटिंग और मूड के बारे में लिखें..." oninput="document.getElementById('charCount').innerText = this.value.length + '/500'"></textarea>
         <div class="prompt-footer">
-          <button class="chip-btn" onclick="randomPrompt()">✨ Inspire Me</button>
-          <button class="chip-btn" onclick="document.getElementById('prompt').value=''; document.getElementById('charCount').innerText='0/500'">Clear</button>
+          <button class="chip-btn" onclick="randomPrompt()">✨ आइडिया लें</button>
+          <button class="chip-btn" onclick="document.getElementById('prompt').value=''; document.getElementById('charCount').innerText='0/500'">साफ़ करें</button>
         </div>
       </div>
 
-      <div class="section-label">Aspect Ratio</div>
+      <div class="section-label">रेशियो (आकार चुनें)</div>
       <div class="pill-grid">
         <button class="pill-option active" onclick="selectPill(this, 'ratio', '1:1')">□ 1:1</button>
         <button class="pill-option" onclick="selectPill(this, 'ratio', '16:9')">▭ 16:9</button>
@@ -428,25 +426,25 @@
       </div>
 
       <div id="durationSection" style="display:none;">
-        <div class="section-label">Video Duration</div>
+        <div class="section-label">वीडियो की अवधि</div>
         <div class="pill-grid" style="grid-template-columns: repeat(2, 1fr);">
-          <button class="pill-option active" onclick="selectPill(this, 'duration', '5s')">⏱ 5 Seconds</button>
-          <button class="pill-option" onclick="selectPill(this, 'duration', '10s')">⏱ 10 Seconds</button>
+          <button class="pill-option active" onclick="selectPill(this, 'duration', '5s')">⏱ 5 सेकंड</button>
+          <button class="pill-option" onclick="selectPill(this, 'duration', '10s')">⏱ 10 सेकंड</button>
         </div>
       </div>
 
-      <div class="section-label">Visual Style</div>
+      <div class="section-label">विजुअल स्टाइल</div>
       <div class="style-grid">
-        <div class="style-card active" onclick="selectStyle(this, 'Realistic')">📸 Realistic</div>
-        <div class="style-card" onclick="selectStyle(this, 'Cinematic')">🎥 Cinematic</div>
-        <div class="style-card" onclick="selectStyle(this, '3D Render')">🧊 3D Render</div>
-        <div class="style-card" onclick="selectStyle(this, 'Anime')">🎨 Anime</div>
+        <div class="style-card active" onclick="selectStyle(this, 'Realistic')">📸 रियलिस्टिक</div>
+        <div class="style-card" onclick="selectStyle(this, 'Cinematic')">🎥 सिनेमैटिक</div>
+        <div class="style-card" onclick="selectStyle(this, '3D Render')">🧊 3D रेंडर</div>
+        <div class="style-card" onclick="selectStyle(this, 'Anime')">🎨 एनीमे</div>
       </div>
 
     </div>
 
     <div class="sidebar-footer">
-      <button id="genBtn" class="gen-btn" onclick="generate()">✨ Generate Image</button>
+      <button id="genBtn" class="gen-btn" onclick="generate()">✨ फोटो जनरेट करें</button>
     </div>
   </aside>
 
@@ -454,25 +452,25 @@
   <main class="canvas-area">
     <div class="preview-stage" id="previewStage">
       <div class="empty-state">
-        <h2>Apna Idea Photo me Badlein</h2>
-        <p>Left side me apna prompt likhein, style aur ratio chunein, aur Generate button dabayein.</p>
+        <h2>अपना आइडिया फोटो या वीडियो में बदलें</h2>
+        <p>बाएं ओर अपना प्रॉम्प्ट लिखें, स्टाइल और रेशियो चुनें, और Generate बटन दबाएं।</p>
       </div>
     </div>
 
     <div class="gallery-section">
-      <h3>Try Sample Prompts</h3>
+      <h3>सैंपल प्रॉम्प्ट्स ट्राई करें</h3>
       <div class="gallery-grid">
         <div class="sample-card" onclick="useSample('A futuristic electric scooter parked inside a modern neon-lit showroom at night, wet glossy floor reflections, ultra realistic, 8k')">
-          <span class="sample-tag">Realistic</span>
-          <p>Futuristic electric scooter in a neon-lit showroom...</p>
+          <span class="sample-tag">रियलिस्टिक</span>
+          <p>नियॉन लाइट शोरूम में खड़ी आधुनिक इलेक्ट्रिक स्कूटी...</p>
         </div>
         <div class="sample-card" onclick="useSample('Modern luxury perfume bottle on wet black stone, golden sunlight rays, commercial product photo')">
-          <span class="sample-tag">Product Ad</span>
-          <p>Luxury perfume bottle on wet stone, golden sunlight rays...</p>
+          <span class="sample-tag">प्रोडक्ट ऐड</span>
+          <p>काले पत्थर पर रखी लग्ज़री परफ्यूम की बोतल, सुनहरी धूप...</p>
         </div>
         <div class="sample-card" onclick="useSample('Cute 3D robot riding a futuristic electric scooter through a colorful market, Pixar style')">
-          <span class="sample-tag">3D Render</span>
-          <p>Cute 3D robot riding a futuristic electric scooter...</p>
+          <span class="sample-tag">3D रेंडर</span>
+          <p>रंगीन बाज़ार में इलेक्ट्रिक स्कूटी चलाता प्यारा 3D रोबोट...</p>
         </div>
       </div>
     </div>
@@ -492,7 +490,7 @@
     btn.classList.add('active');
     document.getElementById('videoSubMode').style.display = type === 'video' ? 'flex' : 'none';
     document.getElementById('durationSection').style.display = type === 'video' ? 'block' : 'none';
-    document.getElementById('genBtn').innerText = type === 'video' ? '✨ Generate Video' : '✨ Generate Image';
+    document.getElementById('genBtn').innerText = type === 'video' ? '✨ वीडियो जनरेट करें' : '✨ फोटो जनरेट करें';
     if (type === 'image') document.getElementById('uploadBox').style.display = 'none';
     else if (inputMode === 'img2vid') document.getElementById('uploadBox').style.display = 'block';
   }
@@ -519,7 +517,7 @@
 
   function handleFile(input) {
     if (input.files && input.files[0]) {
-      document.getElementById('uploadText').innerHTML = `✅ Selected: <span>${input.files[0].name}</span>`;
+      document.getElementById('uploadText').innerHTML = `✅ चुनी गई फोटो: <span>${input.files[0].name}</span>`;
     }
   }
 
@@ -544,14 +542,14 @@
     const btn = document.getElementById('genBtn');
 
     if (!prompt) {
-      alert('Kripya pehle ek prompt likhein!');
+      alert('कृपया पहले एक प्रॉम्प्ट लिखें!');
       return;
     }
 
     btn.disabled = true;
 
     if (mediaType === 'image') {
-      stage.innerHTML = `<div class="loader"></div><h3>Generating your image...</h3><p style="color:#9898a8;font-size:13px;margin-top:6px;">Style: ${selectedStyle} • Ratio: ${selectedRatio}</p>`;
+      stage.innerHTML = `<div class="loader"></div><h3>आपकी फोटो बन रही है...</h3><p style="color:#9898a8;font-size:13px;margin-top:6px;">स्टाइल: ${selectedStyle} • रेशियो: ${selectedRatio}</p>`;
 
       let w = 768, h = 768;
       if (selectedRatio === '16:9') { w = 1024; h = 576; }
@@ -566,7 +564,7 @@
         stage.innerHTML = `
           <img src="${url}" alt="Generated AI Image" />
           <div class="stage-actions">
-            <a class="dl-btn" href="${url}" target="_blank" download="ai-image.png">⬇️ Download Image</a>
+            <a class="dl-btn" href="${url}" target="_blank" download="ai-image.png">⬇️ फोटो डाउनलोड करें</a>
           </div>
         `;
         btn.disabled = false;
@@ -574,8 +572,8 @@
       img.onerror = () => {
         stage.innerHTML = `
           <div class="empty-state">
-            <h2 style="color:#f87171;">Image load nahi hui</h2>
-            <p style="margin-top:8px;">Thodi der baad dobara try karein ya prompt badal kar dekhein.</p>
+            <h2 style="color:#f87171;">फोटो लोड नहीं हुई</h2>
+            <p style="margin-top:8px;">थोड़ी देर बाद दोबारा कोशिश करें या प्रॉम्प्ट बदलकर देखें।</p>
           </div>
         `;
         btn.disabled = false;
@@ -584,9 +582,9 @@
     } else {
       stage.innerHTML = `
         <div class="empty-state">
-          <h2 style="color:#f3a6ff;">Video ke liye Cloudflare Backend Zaroori Hai</h2>
+          <h2 style="color:#f3a6ff;">वीडियो के लिए Cloudflare बैकएंड ज़रूरी है</h2>
           <p style="margin-top:8px;">
-            GitHub Pages par sirf frontend (HTML/JS) chalta hai, isliye <strong>AI Image</strong> yahan turant kaam karega. Video generation ke liye is repo ko Cloudflare Pages se connect karein.
+            GitHub Pages पर सिर्फ़ फ्रंटएंड चलता है, इसलिए <strong>AI फोटो</strong> यहाँ तुरंत काम करेगा। वीडियो जनरेशन के लिए इस रिपॉज़िटरी को Cloudflare Pages से जोड़ें।
           </p>
         </div>
       `;
