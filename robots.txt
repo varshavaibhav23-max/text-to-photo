@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://text-to-image.toolmitrain.in/sitemap.xml

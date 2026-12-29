@@ -1,10 +1,21 @@
 export async function onRequestPost(context) {
   try {
-    const { prompt, ratio, duration, style } = await context.request.json();
-    const apiKey = context.env.FAL_KEY;
+    const body = await context.request.json();
+    const prompt = (body?.prompt || "").trim();
+    const ratio = body?.ratio || "1:1";
+    const duration = body?.duration || "5s";
+    const style = body?.style || "Realistic";
 
+    if (!prompt) {
+      return new Response(JSON.stringify({ error: "Please provide a prompt." }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    const apiKey = context.env.FAL_KEY;
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: "API key missing hai. Cloudflare Environment Variables mein FAL_KEY add karein." }), {
+      return new Response(JSON.stringify({ error: "Server configuration error: FAL_KEY missing." }), {
         status: 500,
         headers: { "Content-Type": "application/json" }
       });
